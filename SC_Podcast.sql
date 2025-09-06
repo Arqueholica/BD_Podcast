@@ -59,3 +59,35 @@ insert into donwloads (podcast_id,user_id) values
 (3,5),
 (1,4)
 
+
+-- CONSULTAS
+
+
+select u.name, p.title, p.author, d.donwload_date
+from donwloads d
+join user_podcast u on d.user_id = u.id
+join podcast p on d.podcast_id = p.id
+where u.email = 'mari@mail.com'
+order by d.donwload_date desc;
+
+
+select u.name, u.email, p.title, p.author, p.duration, d.donwload_date
+from donwloads d
+join user_podcast u on d.user_id = u.id
+join podcast p on d.podcast_id = p.id
+order by d.donwload_date desc, u.name;
+
+select p.title, count(*) as total
+from donwloads d
+join podcast p on p.id = d.podcast_id
+group by p.id
+order by total desc, p.title;
+
+
+
+
+
+
+
+
+
