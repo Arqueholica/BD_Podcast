@@ -84,8 +84,12 @@ group by p.id
 order by total desc, p.title;
 
 
-
-
+select p.title, u.name, u.email, d.donwload_date
+from donwloads d
+join user_podcast u on d.user_id = u.id
+join podcast p on p.id = d.podcast_id
+where p.title = 'La Órbita de Endor'
+order by d.donwload_date desc;
 
 
 
